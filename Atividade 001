@@ -1,0 +1,72 @@
+Obs: Professor enviei as atividades aqui, pois o meu computador não suporta nenhum programa, as atividades foram feitas nas aulas e no computador onde eu trabalho.
+Atividade 01
+package Faculdade;
+public class Pessoa {
+    private String nome;
+    private int idade;
+    private String endereco;
+ public String getNome() {
+        return nome;
+    }
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+    public int getIdade() {
+        return idade;
+    }
+    public void setIdade(int idade) {
+        this.idade = idade;
+    }
+    public String getEndereco() {
+        return endereco;
+    }
+    public void setEndereco(String endereco) {
+        this.endereco = endereco;
+    }
+    public void showData() {
+        System.out.println(nome + " - " + idade + " - " + endereco);
+    }
+}
+ package Faculdade;
+public class PessoaFisica extends Pessoa {
+    private String CPF;
+    public String getCPF() {
+        return CPF;
+    }
+    public void setCPF(String CPF) {
+        this.CPF = CPF;
+    }
+    public void showData() {
+        System.out.println(getNome() + " - " + getIdade() + " - " + getEndereco() + " - CPF: " + CPF);
+    }
+}
+ package Faculdade;
+public class PessoaJuridica extends Pessoa {
+ private String CNPJ;
+ public String getCNPJ() {
+     return CNPJ;
+ }
+ public void setCNPJ(String CNPJ) {
+     this.CNPJ = CNPJ;
+ }
+ public void showData() {
+     System.out.println(getNome() + " - " + getIdade() + " - " + getEndereco() + " - CNPJ: " + CNPJ);
+ }
+}
+ package Faculdade;
+public class Main {
+    public static void main(String[] args) {
+        PessoaFisica pf = new PessoaFisica();
+        pf.setNome("Luis");
+        pf.setIdade(30);
+        pf.setEndereco("Santana");
+        pf.setCPF("123.456.789-00");
+        pf.showData();
+        PessoaJuridica pj = new PessoaJuridica();
+        pj.setNome("Empresa X");
+        pj.setIdade(10);
+        pj.setEndereco("Centro");
+        pj.setCNPJ("12.345.678/0001-99");
+        pj.showData();
+    }
+}
